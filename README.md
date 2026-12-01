@@ -1,21 +1,13 @@
-# Tiny Checkers Engine
+# tiny-checkers-01-engine
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Till3005/tiny-checkers-01-engine/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Till3005/tiny-checkers-01-engine/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/reward.svg)
 
-A high-performance competitive checkers (draughts) engine written for the `make.fun` tiny-checkers competition, packed strictly under 4096 bytes.
+## About
+A tiny competitive checkers engine featuring alpha-beta search with a fixed node budget, transposition tables, quiescence search, and draw-awareness, packed under 4096 bytes.
 
-## Features
+## Execution
+The engine connects and runs by reading game state over HTTP using the `MAKEFUN_ENV_URL` environment variable. The primary entrypoint is `main.py`.
 
-- **Alpha-Beta Search**: Optimized negamax implementation with move ordering.
-- **Fixed Node Budget**: Deterministic search bounds to guarantee time/resource limits.
-- **Transposition Table**: Zobrist hashing for state caching and collision avoidance.
-- **Quiescence Search**: Extends search on capture sequences to avoid the horizon effect.
-- **Tuned King Evaluation**: Dynamically weighted material and positional evaluation for kings.
-- **Draw-Aware**: Repetition and material-balance detection for optimal endgame play.
-
-## Usage
-
-The engine expects to communicate with the competition harness via HTTP. It reads the current game state from the environment variable `MAKEFUN_ENV_URL`.
-
-```bash
-export MAKEFUN_ENV_URL="http://localhost:8080/game"
-./engine
-```
+## Bounty
+Learn more and track progress at the [make.fun bounty page](https://make.fun/bounty/tiny-checkers-01-run-20261201).
