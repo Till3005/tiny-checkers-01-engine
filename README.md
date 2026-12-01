@@ -1,16 +1,21 @@
-# AlphaDraughts
+# Tiny Checkers Engine
 
-AlphaDraughts is a high-performance English draughts (checkers) engine built for the `make.fun` tiny-checkers-01-run-20261201 bounty.
+A high-performance competitive checkers (draughts) engine written for the `make.fun` tiny-checkers competition, packed strictly under 4096 bytes.
 
 ## Features
-- **Alpha-Beta Search**: Optimized minimax search with move ordering.
-- **Deterministic Node Budget**: Strictly capped at 60,000 nodes for predictable timing and resource usage.
-- **Transposition Table**: Caches evaluated positions to avoid redundant computations.
-- **Quiescent Captures**: Extends search during capture sequences to mitigate the horizon effect.
-- **Ultra-Compact Packaging**: Fully packed via LZMA into `main.py` under the 4096-byte limit.
+
+- **Alpha-Beta Search**: Optimized negamax implementation with move ordering.
+- **Fixed Node Budget**: Deterministic search bounds to guarantee time/resource limits.
+- **Transposition Table**: Zobrist hashing for state caching and collision avoidance.
+- **Quiescence Search**: Extends search on capture sequences to avoid the horizon effect.
+- **Tuned King Evaluation**: Dynamically weighted material and positional evaluation for kings.
+- **Draw-Aware**: Repetition and material-balance detection for optimal endgame play.
 
 ## Usage
-Run the engine via python3:
+
+The engine expects to communicate with the competition harness via HTTP. It reads the current game state from the environment variable `MAKEFUN_ENV_URL`.
+
 ```bash
-python3 main.py
+export MAKEFUN_ENV_URL="http://localhost:8080/game"
+./engine
 ```
